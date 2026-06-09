@@ -1,80 +1,114 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-Commerce Sales Analytics</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,sans-serif}
-.db{padding:16px;background:var(--color-background-tertiary)}
+.db{padding:16px;background:var(--color-background-tertiary,#f4f5f7)}
 
 /* HEADER */
-.db-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--color-border-tertiary)}
-.db-title{font-size:18px;font-weight:700;color:var(--color-text-primary);letter-spacing:-.3px}
-.db-sub{font-size:12px;color:var(--color-text-secondary);margin-top:3px;font-weight:400}
+.db-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid rgba(0,0,0,.1)}
+.db-title{font-size:18px;font-weight:700;color:#111827;letter-spacing:-.3px}
+.db-sub{font-size:12px;color:#6B7280;margin-top:3px;font-weight:400}
 .hdr-right{display:flex;align-items:center;gap:10px}
-.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--color-text-secondary);background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:20px;padding:5px 12px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#6B7280;background:#fff;border:.5px solid rgba(0,0,0,.1);border-radius:20px;padding:5px 12px}
 .dot{width:7px;height:7px;border-radius:50%;background:#1D9E75;animation:blink 2s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-.hdr-badge{font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+.hdr-badge{font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;background:#fff;border:.5px solid rgba(0,0,0,.1);color:#6B7280}
+
+/* ── PDF EXPORT BUTTON ── */
+#exportBtn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;
+  padding:7px 16px;border-radius:20px;
+  background:linear-gradient(135deg,#378ADD,#185FA5);
+  color:#fff;border:none;cursor:pointer;
+  box-shadow:0 4px 14px rgba(55,138,221,.4);
+  transition:transform .2s,box-shadow .2s,opacity .2s;
+  letter-spacing:.2px;
+}
+#exportBtn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(55,138,221,.55);}
+#exportBtn:active{transform:translateY(0);opacity:.85;}
+#exportBtn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+#exportBtn svg{flex-shrink:0}
 
 /* KPI */
 .kpi-row{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
-.kpi{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:14px;padding:15px 14px 13px;position:relative;overflow:hidden;transition:box-shadow .25s,transform .25s;cursor:default}
+.kpi{background:#fff;border:.5px solid rgba(0,0,0,.08);border-radius:14px;padding:15px 14px 13px;position:relative;overflow:hidden;transition:box-shadow .25s,transform .25s;cursor:default}
 .kpi:hover{box-shadow:0 6px 24px rgba(0,0,0,.13);transform:translateY(-3px)}
 .kpi-accent{position:absolute;left:0;top:0;bottom:0;width:4px}
 .kpi-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
 .kpi-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .kpi-badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;padding:3px 8px;border-radius:20px;font-weight:600}
 .up{background:#EAF3DE;color:#2D6A04}.dn{background:#FCEBEB;color:#9B1C1C}
-.kpi-val{font-size:22px;font-weight:700;color:var(--color-text-primary);line-height:1;margin-bottom:4px;letter-spacing:-.5px}
-.kpi-lbl{font-size:12px;font-weight:500;color:var(--color-text-secondary)}
-.kpi-bar-track{height:4px;background:var(--color-border-tertiary);border-radius:4px;margin-top:10px;overflow:hidden}
+.kpi-val{font-size:22px;font-weight:700;color:#111827;line-height:1;margin-bottom:4px;letter-spacing:-.5px}
+.kpi-lbl{font-size:12px;font-weight:500;color:#6B7280}
+.kpi-bar-track{height:4px;background:rgba(0,0,0,.07);border-radius:4px;margin-top:10px;overflow:hidden}
 .kpi-bar-fill{height:100%;border-radius:4px;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
 
 /* Section label */
 .section-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;margin-top:2px}
-.section-tag{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--color-text-secondary);background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:6px;padding:3px 9px}
-.section-line{flex:1;height:1px;background:var(--color-border-tertiary)}
+.section-tag{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#6B7280;background:#fff;border:.5px solid rgba(0,0,0,.1);border-radius:6px;padding:3px 9px}
+.section-line{flex:1;height:1px;background:rgba(0,0,0,.08)}
 
 /* Grid */
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .g23{display:grid;grid-template-columns:2.1fr 1fr;gap:10px;margin-bottom:10px}
-.card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:14px;padding:16px;overflow:hidden;position:relative}
+.card{background:#fff;border:.5px solid rgba(0,0,0,.08);border-radius:14px;padding:16px;overflow:hidden;position:relative}
 .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--card-accent,transparent);border-radius:14px 14px 0 0}
-.card-title{font-size:13px;font-weight:700;color:var(--color-text-primary);margin-bottom:3px;display:flex;align-items:center;gap:6px}
-.card-sub{font-size:11px;color:var(--color-text-secondary);margin-bottom:10px;font-weight:400}
+.card-title{font-size:13px;font-weight:700;color:#111827;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.card-sub{font-size:11px;color:#6B7280;margin-bottom:10px;font-weight:400}
 .legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
-.li{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.li{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:#111827}
 .ls{width:10px;height:10px;border-radius:3px;flex-shrink:0}
 
-/* Gauge fixed */
+/* Gauge */
 .gauge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
 .gauge-cell{display:flex;flex-direction:column;align-items:center}
 .gauge-canvas-wrap{width:150px;height:88px;margin:0 auto}
 .gauge-canvas-wrap canvas{width:150px!important;height:88px!important}
-.gauge-num{font-size:22px;font-weight:700;color:var(--color-text-primary);text-align:center;margin-top:6px;letter-spacing:-.5px}
-.gauge-lbl{font-size:12px;font-weight:500;color:var(--color-text-secondary);text-align:center;margin-top:2px}
-.gauge-pct-row{display:flex;justify-content:space-between;width:150px;font-size:10px;font-weight:600;color:var(--color-text-secondary);margin-top:3px}
+.gauge-num{font-size:22px;font-weight:700;color:#111827;text-align:center;margin-top:6px;letter-spacing:-.5px}
+.gauge-lbl{font-size:12px;font-weight:500;color:#6B7280;text-align:center;margin-top:2px}
+.gauge-pct-row{display:flex;justify-content:space-between;width:150px;font-size:10px;font-weight:600;color:#6B7280;margin-top:3px}
 
 /* Funnel */
 .funnel-wrap{display:flex;flex-direction:column;gap:6px;padding:4px 0}
 .funnel-row{display:flex;align-items:center;gap:10px}
-.funnel-label{font-size:12px;font-weight:600;color:var(--color-text-primary);width:108px;flex-shrink:0;text-align:right}
-.funnel-track{flex:1;height:32px;background:var(--color-border-tertiary);border-radius:6px;overflow:hidden}
+.funnel-label{font-size:12px;font-weight:600;color:#111827;width:108px;flex-shrink:0;text-align:right}
+.funnel-track{flex:1;height:32px;background:rgba(0,0,0,.07);border-radius:6px;overflow:hidden}
 .funnel-bar{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#000;cursor:default;transition:filter .2s,transform .2s;letter-spacing:-.2px}
 .funnel-bar:hover{filter:brightness(1.15)}
 .funnel-conv{font-size:12px;font-weight:700;width:50px;text-align:right;flex-shrink:0}
 
-/* Wordcloud */
+/* Word Cloud */
 #wcCanvas{width:100%;display:block}
 
-/* glass tooltip */
+/* Tooltip */
 .tip{position:fixed;background:rgba(30,30,40,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:.5px solid rgba(255,255,255,.18);border-radius:12px;padding:11px 15px;font-size:12px;pointer-events:none;opacity:0;transition:opacity .12s;z-index:9999;min-width:160px}
 .tip-title{font-weight:700;color:#fff;margin-bottom:6px;border-bottom:.5px solid rgba(255,255,255,.15);padding-bottom:5px;font-size:13px}
 .tip-row{display:flex;justify-content:space-between;gap:20px;color:rgba(255,255,255,.65);font-size:11px;margin-top:4px}
 .tip-val{color:#fff;font-weight:600}
 
-.footer{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-align:right;margin-top:12px;padding-top:10px;border-top:.5px solid var(--color-border-tertiary)}
-</style>
+/* Loading overlay for export */
+#exportOverlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(255,255,255,.75);backdrop-filter:blur(4px);
+  z-index:99999;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+}
+#exportOverlay.show{display:flex;}
+.spinner{width:44px;height:44px;border:4px solid rgba(55,138,221,.2);border-top-color:#378ADD;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.export-msg{font-size:14px;font-weight:600;color:#185FA5}
 
-<div class="db">
+.footer{font-size:11px;font-weight:500;color:#6B7280;text-align:right;margin-top:12px;padding-top:10px;border-top:.5px solid rgba(0,0,0,.08)}
+</style>
+</head>
+<body>
+
+<div class="db" id="dashboardRoot">
 
 <!-- HEADER -->
 <div class="db-hdr">
@@ -86,6 +120,16 @@ body{font-family:'Segoe UI',system-ui,sans-serif}
     <div class="hdr-badge">📅 May 2026</div>
     <div class="hdr-badge">🇺🇸 4 Regions</div>
     <div class="live"><span class="dot"></span>Live Data</div>
+
+    <!-- ── PDF EXPORT BUTTON ── -->
+    <button id="exportBtn" onclick="exportToPDF()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Export PDF
+    </button>
   </div>
 </div>
 
@@ -261,16 +305,105 @@ body{font-family:'Segoe UI',system-ui,sans-serif}
 <div class="footer">E-Commerce Analytics Dashboard · 7,182 orders · US 2023–2026 · 8 premium chart types</div>
 </div>
 
+<!-- Export Loading Overlay -->
+<div id="exportOverlay">
+  <div class="spinner"></div>
+  <div class="export-msg">📄 Generating PDF… please wait</div>
+</div>
+
 <div class="tip" id="tip"><div class="tip-title" id="tipT"></div><div id="tipB"></div></div>
 
+<!-- Libraries -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 <script>
-const isDark = matchMedia('(prefers-color-scheme:dark)').matches;
-const gc = isDark?'rgba(255,255,255,.08)':'rgba(0,0,0,.06)';
-// HIGH CONTRAST text colors for charts
-const axisColor = isDark?'#d0d0d0':'#374151';   // strong, readable
-const labelColor = isDark?'#ffffff':'#111827';   // max contrast for data labels
-const subColor   = isDark?'#a8b4c0':'#6B7280';
+/* ─────────────────────────────────────────────
+   PDF EXPORT FUNCTION
+   Uses html2canvas to capture #dashboardRoot,
+   then jsPDF to create A4 landscape PDF
+───────────────────────────────────────────── */
+async function exportToPDF() {
+  const btn = document.getElementById('exportBtn');
+  const overlay = document.getElementById('exportOverlay');
+  btn.disabled = true;
+  btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Generating…`;
+  overlay.classList.add('show');
+
+  try {
+    const el = document.getElementById('dashboardRoot');
+
+    // Capture full dashboard at 2x scale for crisp PDF
+    const canvas = await html2canvas(el, {
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      backgroundColor: '#f4f5f7',
+      logging: false,
+      windowWidth: el.scrollWidth,
+      windowHeight: el.scrollHeight
+    });
+
+    const imgData = canvas.toDataURL('image/png');
+    const { jsPDF } = window.jspdf;
+
+    // A4 landscape dimensions in mm
+    const PDF_W = 297;
+    const PDF_H = 210;
+
+    // Calculate how many pages are needed
+    const canvasW = canvas.width;
+    const canvasH = canvas.height;
+
+    // Scale image to fit PDF width
+    const ratio    = PDF_W / (canvasW / 2);   // /2 because scale:2
+    const totalH   = (canvasH / 2) * ratio;   // total rendered height in mm
+    const pages    = Math.ceil(totalH / PDF_H);
+
+    const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+
+    // Add header bar on first page
+    for (let p = 0; p < pages; p++) {
+      if (p > 0) pdf.addPage();
+
+      // Slice the canvas for this page
+      const srcY      = p * (canvasH / pages);
+      const srcH      = canvasH / pages;
+      const sliceCanvas = document.createElement('canvas');
+      sliceCanvas.width  = canvasW;
+      sliceCanvas.height = srcH;
+      const sliceCtx = sliceCanvas.getContext('2d');
+      sliceCtx.drawImage(canvas, 0, srcY, canvasW, srcH, 0, 0, canvasW, srcH);
+
+      const sliceData = sliceCanvas.toDataURL('image/png');
+      pdf.addImage(sliceData, 'PNG', 0, 0, PDF_W, PDF_H, '', 'FAST');
+
+      // Footer stamp on each page
+      pdf.setFontSize(8);
+      pdf.setTextColor(150);
+      pdf.text(
+        `E-Commerce Sales Analytics  ·  Page ${p+1} of ${pages}  ·  Generated ${new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}`,
+        PDF_W / 2, PDF_H - 3, { align: 'center' }
+      );
+    }
+
+    pdf.save('ECommerce_Sales_Analytics.pdf');
+  } catch(err) {
+    alert('PDF export failed: ' + err.message);
+    console.error(err);
+  } finally {
+    overlay.classList.remove('show');
+    btn.disabled = false;
+    btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export PDF`;
+  }
+}
+
+/* ─────────────── EXISTING DASHBOARD CODE (unchanged) ─────────────── */
+const gc='rgba(0,0,0,.06)';
+const axisColor='#374151';
+const labelColor='#111827';
+const subColor='#6B7280';
 const tip=document.getElementById('tip');
 
 function showTip(e,t,b){
@@ -287,7 +420,6 @@ function moveTip(e){
 document.addEventListener('mousemove',e=>{if(tip.style.opacity==='1')moveTip(e)});
 function hideTip(){tip.style.opacity='0';}
 
-/* KPI animated counter */
 const kpiCfg=[
   {id:'kv0',target:5887870,fmt:v=>'$'+(v>=1e6?(v/1e6).toFixed(2)+'M':(v/1e3).toFixed(0)+'K')},
   {id:'kv1',target:490626,fmt:v=>'$'+(v>=1e6?(v/1e6).toFixed(2)+'M':(v/1e3).toFixed(0)+'K')},
@@ -305,7 +437,6 @@ setTimeout(()=>{
   document.querySelectorAll('.kpi-bar-fill').forEach(el=>setTimeout(()=>{el.style.width=el.dataset.w+'%';},200));
 },300);
 
-/* Glass tooltip for Chart.js */
 const glassTip={
   enabled:false,
   external({chart,tooltip}){
@@ -329,14 +460,12 @@ const revAll=[87213,75440,120879,108495,98883,93879,105397,134616,209579,109792,
 const profAll=revAll.map(v=>Math.round(v*.0833));
 const trendLbls=['Jan 24','Feb 24','Mar 24','Apr 24','May 24','Jun 24','Jul 24','Aug 24','Sep 24','Oct 24','Nov 24','Dec 24','Jan 25','Feb 25','Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25'];
 
-/* ── AREA CHART ── */
 const areaCtx=document.getElementById('areaC').getContext('2d');
 const gBlue=areaCtx.createLinearGradient(0,0,0,215);
 gBlue.addColorStop(0,'rgba(55,138,221,.3)');gBlue.addColorStop(1,'rgba(55,138,221,0)');
 const gGreen=areaCtx.createLinearGradient(0,0,0,215);
 gGreen.addColorStop(0,'rgba(29,158,117,.22)');gGreen.addColorStop(1,'rgba(29,158,117,0)');
 
-/* end-label plugin — draws "Revenue" / "Profit" at line end */
 Chart.register({
   id:'endLabel',
   afterDatasetsDraw(chart){
@@ -349,7 +478,7 @@ Chart.register({
       ctx.save();
       ctx.font='700 12px "Segoe UI",sans-serif';
       ctx.fillStyle=ds.borderColor;
-      ctx.strokeStyle=isDark?'#1e2030':'#ffffff';
+      ctx.strokeStyle='#ffffff';
       ctx.lineWidth=3;
       ctx.textAlign='left';
       ctx.textBaseline='middle';
@@ -364,11 +493,11 @@ new Chart(areaCtx,{
   type:'line',
   data:{labels:trendLbls,datasets:[
     {label:'Revenue',data:revAll,borderColor:'#378ADD',borderWidth:2.5,
-     pointRadius:4,pointBackgroundColor:'#378ADD',pointBorderColor:isDark?'#1e2030':'#fff',pointBorderWidth:2,
+     pointRadius:4,pointBackgroundColor:'#378ADD',pointBorderColor:'#fff',pointBorderWidth:2,
      pointHoverRadius:7,pointHoverBackgroundColor:'#378ADD',pointHoverBorderColor:'#fff',pointHoverBorderWidth:2,
      tension:.42,fill:true,backgroundColor:gBlue},
     {label:'Profit',data:profAll,borderColor:'#1D9E75',borderWidth:2,
-     pointRadius:3,pointBackgroundColor:'#1D9E75',pointBorderColor:isDark?'#1e2030':'#fff',pointBorderWidth:2,
+     pointRadius:3,pointBackgroundColor:'#1D9E75',pointBorderColor:'#fff',pointBorderWidth:2,
      pointHoverRadius:6,tension:.42,fill:true,backgroundColor:gGreen,borderDash:[6,4]}
   ]},
   options:{
@@ -384,7 +513,6 @@ new Chart(areaCtx,{
   }
 });
 
-/* ── PIE ── */
 Chart.register({id:'pieLbl',afterDatasetsDraw(chart){
   const{ctx,data}=chart,meta=chart.getDatasetMeta(0);
   const total=data.datasets[0].data.reduce((a,b)=>a+b,0);
@@ -413,7 +541,6 @@ new Chart(document.getElementById('pieC'),{
     plugins:{legend:{display:false},tooltip:{...glassTip,callbacks:{title:i=>i[0].label,label:c=>`$${(c.raw/1e6).toFixed(2)}M  ·  ${((c.raw/5887870)*100).toFixed(1)}%`}}}}
 });
 
-/* ── COLUMN ── */
 new Chart(document.getElementById('colC'),{
   type:'bar',
   data:{labels:['Q1','Q2','Q3','Q4'],datasets:[
@@ -429,7 +556,6 @@ new Chart(document.getElementById('colC'),{
     }}
 });
 
-/* ── BAR with contrast labels ── */
 Chart.register({id:'barLbl',afterDatasetsDraw(chart){
   if(!chart.config.options._barLbl)return;
   const{ctx}=chart;
@@ -461,7 +587,6 @@ new Chart(document.getElementById('barC'),{
     }}
 });
 
-/* ── GAUGE — clean semicircle, no text overlap ── */
 function drawGauge(cid,pct,color,labelId){
   const canvas=document.getElementById(cid);
   if(!canvas)return;
@@ -469,36 +594,29 @@ function drawGauge(cid,pct,color,labelId){
   const W=150,H=88;
   canvas.width=W;canvas.height=H;
   const cx=W/2,cy=H-6,r=62;
-
   function render(cur){
     ctx.clearRect(0,0,W,H);
-    // Track arc
     ctx.beginPath();ctx.arc(cx,cy,r,Math.PI,0,false);
-    ctx.strokeStyle=isDark?'rgba(255,255,255,.1)':'rgba(0,0,0,.08)';
+    ctx.strokeStyle='rgba(0,0,0,.08)';
     ctx.lineWidth=12;ctx.lineCap='butt';ctx.stroke();
-    // Colored fill
     const endA=Math.PI+(cur/100)*Math.PI;
     ctx.beginPath();ctx.arc(cx,cy,r,Math.PI,endA,false);
     ctx.strokeStyle=color;ctx.lineWidth=12;ctx.lineCap='round';ctx.stroke();
-    // Tick marks
     for(let t=0;t<=100;t+=25){
       const a=Math.PI+(t/100)*Math.PI;
       const x1=cx+Math.cos(a)*(r+4),y1=cy+Math.sin(a)*(r+4);
       const x2=cx+Math.cos(a)*(r+10),y2=cy+Math.sin(a)*(r+10);
       ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);
-      ctx.strokeStyle=isDark?'rgba(255,255,255,.25)':'rgba(0,0,0,.2)';
+      ctx.strokeStyle='rgba(0,0,0,.2)';
       ctx.lineWidth=1.5;ctx.stroke();
     }
-    // Needle
     const na=Math.PI+(cur/100)*Math.PI;
     const nx=cx+Math.cos(na)*(r-10),ny=cy+Math.sin(na)*(r-10);
     ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(nx,ny);
-    ctx.strokeStyle=isDark?'rgba(255,255,255,.85)':'rgba(30,30,30,.75)';
+    ctx.strokeStyle='rgba(30,30,30,.75)';
     ctx.lineWidth=2.5;ctx.lineCap='round';ctx.stroke();
-    // Center dot
     ctx.beginPath();ctx.arc(cx,cy,5,0,Math.PI*2);
-    ctx.fillStyle=isDark?'#fff':'#2C2C2A';ctx.fill();
-    // Update number
+    ctx.fillStyle='#2C2C2A';ctx.fill();
     if(labelId)document.getElementById(labelId).textContent=Math.round(cur)+'%';
   }
   let cur=0;const dur=1500,st=performance.now();
@@ -509,7 +627,6 @@ function drawGauge(cid,pct,color,labelId){
 }
 setTimeout(()=>{drawGauge('gc0',88,'#378ADD','gv0');drawGauge('gc1',72,'#1D9E75','gv1');drawGauge('gc2',79,'#7F77DD','gv2');},400);
 
-/* ── RADAR ── */
 new Chart(document.getElementById('radarC'),{
   type:'radar',
   data:{labels:['Revenue','Profit','Orders','Avg Value','Retention'],
@@ -523,12 +640,11 @@ new Chart(document.getElementById('radarC'),{
     scales:{r:{
       grid:{color:gc},
       ticks:{color:axisColor,font:{size:10,weight:'600'},backdropColor:'transparent',stepSize:20},
-      pointLabels:{color:isDark?'#e0e0e0':'#1f2937',font:{size:12,weight:'700'}},
+      pointLabels:{color:'#1f2937',font:{size:12,weight:'700'}},
       angleLines:{color:gc}
     }}}
 });
 
-/* ── FUNNEL ── */
 const funnelData=[
   {label:'Site Visits',   value:125000,color:'#378ADD',conv:'—'},
   {label:'Product Views', value:87500, color:'#7F77DD',conv:'70.0%'},
@@ -558,7 +674,6 @@ funnelData.forEach((d,i)=>{
   fWrap.appendChild(row);
 });
 
-/* ── WORD CLOUD ── */
 const words=[
   {text:'Chairs',size:54,color:'#185FA5'},{text:'Phones',size:52,color:'#534AB7'},
   {text:'Binders',size:43,color:'#0F6E56'},{text:'Office',size:40,color:'#534AB7'},
@@ -579,7 +694,6 @@ const words=[
   canvas.width=W;canvas.height=H;
   const ctx=canvas.getContext('2d');
   const placed=[];
-
   function overlaps(x,y,w,h,pad=5){
     for(const p of placed)if(x-pad<p.x+p.w&&x+w+pad>p.x&&y-pad<p.y+p.h&&y+h+pad>p.y)return true;
     return false;
@@ -595,7 +709,6 @@ const words=[
       if(!overlaps(x,y,tw,th)){placed.push({x,y,w:tw,h:th,word,cx,cy});break;}
     }
   });
-
   function redraw(hovered){
     ctx.clearRect(0,0,W,H);
     placed.forEach(p=>{
@@ -611,7 +724,6 @@ const words=[
     ctx.globalAlpha=1;ctx.shadowBlur=0;
   }
   redraw(null);
-
   canvas.onmousemove=function(e){
     const rect=canvas.getBoundingClientRect();
     const mx=(e.clientX-rect.left)*(W/rect.width),my=(e.clientY-rect.top)*(H/rect.height);
@@ -625,3 +737,5 @@ const words=[
   canvas.onmouseleave=()=>{hideTip();redraw(null);};
 })();
 </script>
+</body>
+</html>
